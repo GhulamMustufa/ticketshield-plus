@@ -94,7 +94,7 @@ const App = () => {
           </Inline>
           <ProgressBar value={result.score / 100} />
           <SectionMessage appearance={result.counts.red > 0 ? 'error' : result.counts.yellow > 0 ? 'warning' : 'success'}>
-            <Text>{result.counts.red} serious · {result.counts.yellow} to check first. Fix lines below.</Text>
+            <Text>{result.counts.red} serious · {result.counts.yellow} to check first.{result.findings.length ? ' Fix lines below.' : ' Ready for work.'}</Text>
           </SectionMessage>
 
           {result.findings.length === 0 && (
