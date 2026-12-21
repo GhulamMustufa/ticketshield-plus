@@ -1,8 +1,8 @@
-import Resolver from '@forge/resolver';
+// Named makeResolver export only. Default Resolver class breaks
+// under Forge bundler: namespaceObject is not a constructor.
+import { makeResolver } from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { checkTicket, redactSecrets, buildVerdictComment, adfToText } from '../engine/check.js';
-
-const resolver = new Resolver();
 
 // Read the open Jira ticket. Title, description, owner, due date.
 // asApp means: app uses permissions granted at install.
@@ -33,8 +33,9 @@ function issueKeyFromContext(context) {
   return key;
 }
 
-// Step 1: check only. Nothing is posted.
-resolver.define('checkCurrentTicket', async ({ context }) => {
+export const handler = makeResolver({
+  // Step 1: check only. Nothing is posted.
+  async checkCurrentTicket({ context }) {
   const issue = await readIssue(issueKeyFromContext(context));
   const result = checkTicket(issue);
   // Only the masked text goes to the screen. The real secret never leaves the server.
@@ -46,11 +47,11 @@ resolver.define('checkCurrentTicket', async ({ context }) => {
     maskedDescription: masked.text,
     maskedCount: masked.count,
   };
-});
+  },
 
-// Step 2: human pressed Approve. Only now we post the comment.
-// We read and check the ticket again here, so the posted result is always true.
-resolver.define('approveAndPost', async ({ context }) => {
+  // Step 2: human pressed Approve. Only now we post the comment.
+  // We read and check the ticket again here, so the posted result is always true.
+  async approveAndPost({ context }) {
   const issueKey = issueKeyFromContext(context);
   const issue = await readIssue(issueKey);
   const result = checkTicket(issue);
@@ -76,9 +77,8 @@ resolver.define('approveAndPost', async ({ context }) => {
     throw new Error(`Could not post the comment (status ${response.status}). Nothing was posted. Please try again.`);
   }
   return { posted: true, label: result.label };
+  },
 });
-
-export const handler = resolver.getDefinitions();
 
 // MCP tool. An AI agent can call the same check.
 // Read only. Returns easy words. Never returns secret values.
