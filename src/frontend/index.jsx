@@ -62,15 +62,13 @@ const App = () => {
 
   return (
     <Stack space="space.150">
-      <Text>TicketShield Plus</Text>
-      <Text>
-        One click checks this ticket before work starts. It looks for secret keys,
-        AI trick text, risky links, and missing done rules.
-      </Text>
+      {(state === 'idle' || state === 'loading' || state === 'error') && (
+        <Text>🛡️ Check this ticket before work starts: secrets, AI tricks, risky links, missing done rules.</Text>
+      )}
 
       {state === 'idle' && (
         <Stack space="space.100">
-          <Text>Press the button to check this ticket. Nothing is posted until you approve.</Text>
+          <Text>Nothing posts until you approve.</Text>
           <Button appearance="primary" onClick={runCheck}>Check ticket</Button>
         </Stack>
       )}
@@ -88,11 +86,8 @@ const App = () => {
 
       {(state === 'done' || state === 'posted') && result && (
         <Stack space="space.150">
-          <Text>
-            {result.icon} {result.label}. {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
-            {result.counts.yellow} thing{result.counts.yellow === 1 ? '' : 's'} to check first.
-          </Text>
-          <Text>Readiness score: {result.score}/100</Text>
+          <Text>{result.icon} {result.label} · Score {result.score}/100</Text>
+          <Text>{result.counts.red} serious · {result.counts.yellow} to check first</Text>
 
           {result.findings.length === 0 && (
             <Text>Safe to start. No problems found. Clear task, owner set, no secrets, no risky links.</Text>
@@ -100,8 +95,8 @@ const App = () => {
 
           {result.findings.map((item) => (
             <Stack key={item.code} space="space.050">
-              <Text>{item.level === 'red' ? '🔴 Serious: ' : '🟡 Check first: '}{item.reason}</Text>
-              <Text>Fix: {item.fix}</Text>
+              <Text>{item.level === 'red' ? '🔴' : '🟡'} {item.reason}</Text>
+              <Text>↳ Fix: {item.fix}</Text>
             </Stack>
           ))}
 
@@ -129,7 +124,7 @@ const App = () => {
 
           {state === 'done' && (
             <Stack space="space.100">
-              <Text>Nothing is posted yet. Only post when you are happy with this result.</Text>
+              <Text>Nothing posted yet. You decide.</Text>
               <Button appearance="primary" onClick={approveAndPost}>Approve and post</Button>
               <Button onClick={runCheck}>Check again</Button>
               {error ? <Text>{error}</Text> : null}
