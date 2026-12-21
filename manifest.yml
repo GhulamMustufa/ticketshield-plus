@@ -1,0 +1,60 @@
+# TicketShield Plus for Jira.
+# IMPORTANT: app.id below is a placeholder.
+# After Ghulam creates the Forge app with his Atlassian login,
+# replace it with the real app id that "forge create" gives.
+# Never put a password or token in this file.
+modules:
+  jira:issuePanel:
+    - key: ticketshield-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: TicketShield Plus
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:mcp:
+    - key: ticketshield-mcp
+      name: TicketShield MCP
+      tools:
+        - check-ticket
+  action:
+    - key: check-ticket
+      name: Check a Jira ticket for safety
+      function: mcp-function
+      actionVerb: GET
+      description: >
+        Checks a Jira ticket before work starts. Finds secret keys, AI trick
+        text, risky links, and missing done rules. Returns Safe to start, Check
+        first, or Do not start, with fix lines. Read only. It never posts
+        anything and never returns secret values.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example DEMO-1.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: mcp-function
+      handler: index.checkTicketMcp
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  rovo:
+    tag: tshield
+    description: Checks Jira tickets for secrets, AI trick text, and missing done rules.
+    keywords:
+      - ticket-safety
+      - secret-check
+      - jira
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/095023b1-d35c-4305-9733-fcb46e6a7f74
