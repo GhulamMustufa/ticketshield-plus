@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import ForgeReconciler, { Button, Stack, Text } from '@forge/react';
+import ForgeReconciler, { Button, Heading, Inline, Lozenge, ProgressBar, SectionMessage, Stack, Text } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
 // TicketShield Plus panel. Easy words everywhere.
@@ -86,8 +86,16 @@ const App = () => {
 
       {(state === 'done' || state === 'posted') && result && (
         <Stack space="space.150">
-          <Text>{result.icon} {result.label} · Score {result.score}/100</Text>
-          <Text>{result.counts.red} serious · {result.counts.yellow} to check first</Text>
+          <Inline space="space.100" alignBlock="center">
+            <Heading as="h3">{result.icon} {result.label}</Heading>
+            <Lozenge appearance={result.counts.red > 0 ? 'danger' : result.counts.yellow > 0 ? 'warning' : 'success'}>
+              Score {result.score}/100
+            </Lozenge>
+          </Inline>
+          <ProgressBar value={result.score / 100} />
+          <SectionMessage appearance={result.counts.red > 0 ? 'error' : result.counts.yellow > 0 ? 'warning' : 'success'}>
+            <Text>{result.counts.red} serious · {result.counts.yellow} to check first. Fix lines below.</Text>
+          </SectionMessage>
 
           {result.findings.length === 0 && (
             <Text>Safe to start. No problems found. Clear task, owner set, no secrets, no risky links.</Text>
