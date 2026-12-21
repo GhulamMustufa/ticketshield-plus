@@ -28,7 +28,7 @@ This uses the Forge `rovo:mcp` part, for the Codegeist MCP bonus door.
 ## How it meets the Forge rule
 - Built on Forge, Atlassian platform for Jira apps.
 - Jira issue panel part: `jira:issuePanel`, UI Kit screen.
-- Backend reads the ticket with the Jira REST API as the signed-in person.
+- Backend reads only that ticket with Jira REST API app permissions granted at install.
 - MCP part: `rovo:mcp` with one read-only action, `check-ticket`.
 - Category: Apps for Software Teams.
 - Bonus: Best app with Atlassian MCP.
@@ -46,7 +46,7 @@ Demo uses 4 fake tickets. Demo keys are clearly fake, never real.
 
 ## How it works, easy words
 1. Person opens a Jira ticket and presses **Check ticket**.
-2. Forge backend reads only that ticket, as the signed-in person.
+2. Forge backend reads only that ticket, with app permissions granted at install.
 3. Simple rules check safety + readiness. No AI call, no API key needed.
 4. Panel shows green, yellow, or red, with fix lines.
 5. Human approves before any comment posts.

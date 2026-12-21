@@ -6,7 +6,7 @@ Made by GM Labs. Last updated 21 Dec 2026.
   risky links, and missing done rules.
 - What it reads: only when you press Check ticket, it reads
   that ticket title, description, assignee name, and due date.
-  It reads as you, so it sees only what you can already see.
+  It reads only that ticket, using app permissions granted at install.
 - What it stores: nothing. The app has no database and keeps
   no copy of your tickets.
 - Secret keys: if a secret is found, the app says a secret was

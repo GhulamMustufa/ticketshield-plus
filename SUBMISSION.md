@@ -32,8 +32,8 @@ An AI agent can call the same check through MCP.
 ## How we built it
 Built on Forge, Atlassian platform for Jira apps. The screen is a Forge
 UI Kit issue panel (`jira:issuePanel`). The backend reads the ticket with
-the Jira REST API as the signed-in person, so it only sees what that
-person can see. The check uses simple, fast rules first, no AI call, so
+the Jira REST API with app permissions granted at install, only for
+that open ticket. The check uses simple, fast rules first, no AI call, so
 answers are clear and repeatable. The MCP bonus uses the Forge `rovo:mcp`
 part with one read-only action that runs the same check.
 Safety-check style reuses ideas from OmniBid, a real product by the maker.

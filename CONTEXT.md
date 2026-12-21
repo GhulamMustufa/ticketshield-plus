@@ -35,8 +35,8 @@ Atlassian Codegeist 2026 hackathon.
 1. Person opens a Jira ticket.
 2. Person presses Check ticket in TicketShield panel.
 3. Server reads title, description, assignee, due date.
-   It reads as the signed-in person, so it sees only
-   what that person can already see.
+   It reads only that open ticket, using app permissions
+   granted when the app was installed.
 4. Check engine gives red, yellow, or green result.
 5. Secret values are never shown, posted, or stored.
    Hide secret shows safe preview with secrets as ****.
