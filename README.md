@@ -18,7 +18,7 @@ One clear answer:
 - **Do not start** (red)
 
 Every problem has an easy reason and one fix line.
-**Hide secret** shows a safe preview with secrets hidden as ****.
+**Show safe preview** shows a safe preview with secrets hidden as ****.
 Nothing is posted until a human presses **Approve and post**.
 
 An AI agent can call the same check through MCP.
@@ -41,7 +41,7 @@ npm test
 npm run demo
 ```
 
-Tests cover red, yellow, green, hide-secret, strange input, and long text.
+Tests cover red, yellow, green, safe-preview, strange input, and long text.
 Demo uses 4 fake tickets. Demo keys are clearly fake, never real.
 
 ## How it works, easy words
@@ -56,7 +56,7 @@ One screen only. Judge test takes about 2 minutes.
 
 ## Screenshots to take after live install
 1. Red result on a fake-secret ticket.
-2. Hide secret safe preview, secrets shown as ****.
+2. Show safe preview safe preview, secrets shown as ****.
 3. Green result after the ticket is fixed.
 4. Approve and post comment on the ticket.
 5. MCP tool result in Rovo Studio, if MCP test passes.
@@ -68,7 +68,7 @@ One screen only. Judge test takes about 2 minutes.
 4. Press **Check ticket**. Read the green, yellow, or red answer.
 5. To see red: make a test ticket with the words
    `api_key = FAKE-TEST-KEY-1234567890` in the description. This key is fake.
-   Press **Check ticket**, then **Hide secret**.
+   Press **Check ticket**, then **Show safe preview**.
 6. Press **Approve and post** only if you want the result as a ticket comment.
 7. MCP test: in Rovo Studio, add the **Check a Jira ticket for safety** tool
    from this app, then ask the agent to check a ticket key, for example DEMO-1.
@@ -96,7 +96,7 @@ A working app beats a broken bonus.
 
 ## Honest note
 New work for Codegeist: the Jira panel, the check rules in Forge,
-hide-secret preview, human approve posting, and the MCP tool.
+safe-preview preview, human approve posting, and the MCP tool.
 Idea reuse, stated honestly: safety-check style from OmniBid,
 a real product by Ghulam. No fake users, money, or results are claimed.
 Demo data is fake and labelled fake.

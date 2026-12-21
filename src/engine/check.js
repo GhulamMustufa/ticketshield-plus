@@ -23,6 +23,8 @@ const SECRET_PATTERNS = [
   /\bsk-(proj-)?[A-Za-z0-9_-]{20,}\b/, // OpenAI style key shape
   /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/, // JWT shape
   /\bBearer\s+[A-Za-z0-9._-]{20,}\b/i,
+  /\bAIza[0-9A-Za-z_-]{35}\b/, // Google / Gemini API key shape
+  /\b(postgres|postgresql|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s/:@]+:[^\s/@]+@/i, // database URL with password
 ];
 
 // Words like "api_key = value". The value must look real, not a placeholder.
@@ -235,10 +237,15 @@ export function checkTicket(input) {
   const label = verdict === 'red' ? 'Do not start' : verdict === 'yellow' ? 'Check first' : 'Safe to start';
   const icon = verdict === 'red' ? '🔴' : verdict === 'yellow' ? '🟡' : '🟢';
 
+  const redCount = findings.filter((f) => f.level === 'red').length;
+  const yellowCount = findings.filter((f) => f.level === 'yellow').length;
+  const score = Math.max(0, 100 - redCount * 35 - yellowCount * 10);
+
   return {
     verdict,
     label,
     icon,
+    score,
     findings,
     counts: {
       red: findings.filter((f) => f.level === 'red').length,

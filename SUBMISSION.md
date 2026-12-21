@@ -25,7 +25,7 @@ TicketShield Plus is a panel on the Jira ticket. Press **Check ticket**.
 It reads the title, description, owner, and due date. It looks for secret
 keys, AI trick text, risky links, private-data sharing asks, missing done
 rules, no owner, no due date, and unclear titles. Every problem has an
-easy reason and one fix line. **Hide secret** shows a safe preview with
+easy reason and one fix line. **Show safe preview** shows a safe preview with
 secrets hidden. Nothing is posted until a human presses **Approve and post**.
 An AI agent can call the same check through MCP.
 
@@ -50,7 +50,7 @@ It works as this text and the video say. There is no fake demo path.
 3. Press **Check ticket**.
 4. For a red result, make a test ticket with
    `api_key = FAKE-TEST-KEY-1234567890` in the description. The key is fake.
-   Press **Check ticket**, then **Hide secret**.
+   Press **Check ticket**, then **Show safe preview**.
 5. Press **Approve and post** to post the result as a ticket comment.
 6. MCP: in Rovo Studio, add the "Check a Jira ticket for safety" tool
    from this app and ask the agent to check a ticket key.
@@ -62,7 +62,7 @@ to avoid false alarms on placeholder text like "your_api_key_here".
 
 ## Accomplishments
 One simple flow a judge understands in 30 seconds. Red, yellow, and green
-answers with fix lines. Hide-secret preview. Human approve before posting.
+answers with fix lines. Safe-preview preview. Human approve before posting.
 The same check for people in Jira and for AI agents through MCP.
 
 ## What we learned
