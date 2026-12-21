@@ -233,10 +233,12 @@ export function checkTicket(input) {
   const hasYellow = findings.some((f) => f.level === 'yellow');
   const verdict = hasRed ? 'red' : hasYellow ? 'yellow' : 'green';
   const label = verdict === 'red' ? 'Do not start' : verdict === 'yellow' ? 'Check first' : 'Safe to start';
+  const icon = verdict === 'red' ? '🔴' : verdict === 'yellow' ? '🟡' : '🟢';
 
   return {
     verdict,
     label,
+    icon,
     findings,
     counts: {
       red: findings.filter((f) => f.level === 'red').length,
@@ -249,7 +251,7 @@ export function checkTicket(input) {
 // Text for the comment a human approves before posting. No secrets inside.
 export function buildVerdictComment(result, issueKey) {
   const lines = [
-    `TicketShield check for ${issueKey || 'this ticket'}: ${result.label}.`,
+    `${result.icon || ''} TicketShield check for ${issueKey || 'this ticket'}: ${result.label}.`,
   ];
   if (!result.findings || result.findings.length === 0) {
     lines.push('No problems found. Clear task, owner set, no secrets, no risky links.');
