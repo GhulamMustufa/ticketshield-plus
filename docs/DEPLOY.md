@@ -47,7 +47,7 @@ npm install
 npm test
 forge lint
 ```
-Good result: tests pass 17/17. Lint shows no errors.
+Good result: tests pass 19/19. Lint shows no errors.
 Send screenshot if anything fails. Do not guess fixes.
 
 ## Step 5 — deploy to your test site first

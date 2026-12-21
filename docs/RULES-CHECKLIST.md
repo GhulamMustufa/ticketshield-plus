@@ -37,5 +37,5 @@ Source: https://codegeist2026.devpost.com/rules
 - [x] Easy words everywhere.
 - [x] Nothing pushed, posted, or submitted without Ghulam's clear yes.
 - [x] No password asked or stored.
-- [x] Honest claims only. Real proof: OmniBid, DevFix, Borderless, Agentic CRM.
+- [x] Honest claims only. No fake users, money, or results claimed.
 - [x] One flow only. Cut rule: drop MCP if it breaks, ship clean Jira app.
