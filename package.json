@@ -1,1 +1,21 @@
-{"dependencies":{"@forge/api":"latest","@forge/bridge":"latest","@forge/react":"latest","@forge/resolver":"latest","react":"^18.3.1"},"description":"TicketShield Plus for Jira. One click checks a ticket before work starts: secret keys, AI trick text, risky links, missing done rules.","engines":{"node":">=22"},"name":"ticketshield-plus","private":true,"scripts":{"demo":"node demo/run-demo.js","test":"node --test test/check.test.js"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@forge/api": "8.6.1",
+    "@forge/bridge": "7.5.1",
+    "@forge/react": "12.6.2",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
+  },
+  "description": "TicketShield Plus for Jira. One click checks a ticket before work starts: secret keys, AI trick text, risky links, missing done rules.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "ticketshield-plus",
+  "private": true,
+  "scripts": {
+    "demo": "node demo/run-demo.js",
+    "test": "node --test test/check.test.js"
+  },
+  "type": "module",
+  "version": "1.0.1"
+}
