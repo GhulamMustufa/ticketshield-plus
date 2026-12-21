@@ -39,7 +39,7 @@ Atlassian Codegeist 2026 hackathon.
    granted when the app was installed.
 4. Check engine gives red, yellow, or green result.
 5. Secret values are never shown, posted, or stored.
-   Hide secret shows safe preview with secrets as ****.
+   Show safe preview shows safe preview with secrets as ****.
 6. Nothing posts until a person presses Approve and post.
 7. Server checks again before posting the comment.
 8. Same check is open through MCP as read-only tool.
@@ -83,7 +83,7 @@ Fix in this branch:
 Still to prove:
 - Redeploy fix, refresh KAN-1, panel must show Check ticket.
 - Red, yellow, green, and fixed tickets must pass.
-- Hide secret and Approve and post must pass.
+- Show safe preview and Approve and post must pass.
 - MCP tool must be tested. If MCP breaks, cut MCP and
   ship clean Forge plus Jira app. Main prize stays open.
 

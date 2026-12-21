@@ -63,7 +63,7 @@ forge install
 On your Jira site, make 3 fake tickets: red, yellow, green.
 Use the demo ticket text Muse prepared. Fake keys only.
 Check each one:
-1. Red ticket → Do not start. Hide secret button works.
+1. Red ticket → Do not start. Show safe preview button works.
 2. Yellow ticket → Check first, with easy fix lines.
 3. Green ticket → Safe to start.
 4. Approve and post → comment appears only after your click.

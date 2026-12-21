@@ -8,7 +8,7 @@ Show the real installed app. App must work like the video says.
 - 0:20 "TicketShield Plus checks the ticket before work starts."
 - 0:35 Click Check ticket. "Red. Do not start. Secret found.
   Trick text found. Done meaning is missing."
-- 1:00 Click Hide secret. "One click hides the secret."
+- 1:00 Click Show safe preview. "One click hides the secret."
 - 1:20 Fix the ticket. Click Check again. "Green. Safe to start."
 - 1:45 "Nothing posts until a human approves." Click Approve and post.
 - 2:05 "An AI agent can call the same check through MCP."

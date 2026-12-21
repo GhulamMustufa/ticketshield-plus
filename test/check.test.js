@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkTicket, redactSecrets, buildVerdictComment, adfToText } from '../src/engine/check.js';
+import { checkTicket, redactSecrets, buildVerdictComment, adfToText, hasSecret } from '../src/engine/check.js';
 
 const green = {
   title: 'Add export button to reports page',
@@ -162,4 +162,18 @@ test('adfToText extracts plain text from Jira ADF description', () => {
   assert.equal(adfToText(adf), 'Hello world\nSecond line');
   assert.equal(adfToText(null), '');
   assert.equal(adfToText('plain'), 'plain');
+});
+
+test('red: Google key and database URL with password', () => {
+  assert.equal(hasSecret(`key AIza${'A'.repeat(35)}`), true);
+  assert.equal(hasSecret('postgres://user:secretpass@host.example/db'), true);
+  assert.equal(hasSecret('mongodb+srv://user:secretpass@cluster.example/db'), true);
+  const masked = redactSecrets('postgres://user:secretpass@host.example/db');
+  assert.ok(!masked.text.includes('secretpass'));
+});
+
+test('readiness score: green 100, red lower', () => {
+  assert.equal(checkTicket(green).score, 100);
+  const red = checkTicket({ title: 'Fix it', description: 'api_key = FAKE-TEST-KEY-1234567890', assignee: '', dueDate: '' });
+  assert.ok(red.score < 50);
 });

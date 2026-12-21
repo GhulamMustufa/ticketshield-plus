@@ -4,13 +4,14 @@ import { makeResolver } from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { checkTicket, redactSecrets, buildVerdictComment, adfToText } from '../engine/check.js';
 
-// Read the open Jira ticket. Title, description, owner, due date.
+// Read the open Jira ticket. Title, description, comments, owner, due date.
+// Comments are scanned too, because secrets are often pasted there.
 // asApp means: app uses permissions granted at install.
 // This works in panel and MCP. asUser can need extra consent.
 async function readIssue(issueKey) {
   const response = await api
     .asApp()
-    .requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,assignee,duedate`, {
+    .requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,comment,assignee,duedate`, {
       headers: { Accept: 'application/json' },
     });
   if (!response.ok) {
@@ -18,13 +19,38 @@ async function readIssue(issueKey) {
   }
   const issue = await response.json();
   const fields = issue.fields || {};
+  const descriptionText = adfToText(fields.description);
+  const comments = fields.comment && Array.isArray(fields.comment.comments) ? fields.comment.comments : [];
+  const commentsText = comments.map((comment) => adfToText(comment.body)).filter(Boolean).join('\n');
   return {
     issueKey,
     title: fields.summary || '',
-    description: adfToText(fields.description),
+    description: commentsText ? `${descriptionText}\n${commentsText}` : descriptionText,
+    descriptionText,
+    descriptionAdf: fields.description || null,
+    commentsText,
     assignee: fields.assignee ? fields.assignee.displayName : '',
     dueDate: fields.duedate || '',
   };
+}
+
+function redactAdf(node) {
+  if (!node || typeof node !== 'object') return { node, count: 0 };
+  let count = 0;
+  const copy = { ...node };
+  if (typeof copy.text === 'string') {
+    const masked = redactSecrets(copy.text);
+    copy.text = masked.text;
+    count += masked.count;
+  }
+  if (Array.isArray(copy.content)) {
+    copy.content = copy.content.map((child) => {
+      const result = redactAdf(child);
+      count += result.count;
+      return result.node;
+    });
+  }
+  return { node: copy, count };
 }
 
 function issueKeyFromContext(context) {
@@ -77,6 +103,33 @@ export const handler = makeResolver({
     throw new Error(`Could not post the comment (status ${response.status}). Nothing was posted. Please try again.`);
   }
   return { posted: true, label: result.label };
+  },
+
+  // Human confirmed twice in panel. Replace secrets in description with ****.
+  // Comments are not edited. Secret still must be cancelled by owner.
+  async redactSecretInTicket({ context }) {
+  const issueKey = issueKeyFromContext(context);
+  const issue = await readIssue(issueKey);
+  if (!issue.descriptionAdf) {
+    return { redacted: false, message: 'No description to fix. If secret is in a comment, delete that comment text manually.' };
+  }
+  const result = redactAdf(issue.descriptionAdf);
+  if (result.count === 0) {
+    return { redacted: false, message: 'No secret found in description. If secret is in a comment, delete that comment text manually.' };
+  }
+  const response = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}`, {
+    method: 'PUT',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { description: result.node } }),
+  });
+  if (!response.ok) {
+    throw new Error(`Could not fix description (status ${response.status}). Nothing was changed.`);
+  }
+  return {
+    redacted: true,
+    count: result.count,
+    message: `Secret replaced with **** in description (${result.count}). Now cancel that key and make a new key.`,
+  };
   },
 });
 

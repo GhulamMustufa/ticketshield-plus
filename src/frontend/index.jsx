@@ -11,11 +11,15 @@ const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [showMasked, setShowMasked] = useState(false);
+  const [confirmRedact, setConfirmRedact] = useState(false);
+  const [redactMessage, setRedactMessage] = useState('');
 
   const runCheck = async () => {
     setState('loading');
     setError('');
     setShowMasked(false);
+    setConfirmRedact(false);
+    setRedactMessage('');
     try {
       const reply = await invoke('checkCurrentTicket');
       setData(reply);
@@ -35,6 +39,22 @@ const App = () => {
     } catch (err) {
       setError('We could not post the comment. Nothing was posted. Please try again.');
       setState('done');
+    }
+  };
+
+  const redactSecret = async () => {
+    if (!confirmRedact) {
+      setConfirmRedact(true);
+      return;
+    }
+    setError('');
+    try {
+      const reply = await invoke('redactSecretInTicket');
+      setRedactMessage(reply.message || 'Done.');
+      setConfirmRedact(false);
+    } catch (err) {
+      setError('We could not fix the description. Nothing was changed.');
+      setConfirmRedact(false);
     }
   };
 
@@ -72,6 +92,7 @@ const App = () => {
             {result.icon} {result.label}. {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
             {result.counts.yellow} thing{result.counts.yellow === 1 ? '' : 's'} to check first.
           </Text>
+          <Text>Readiness score: {result.score}/100</Text>
 
           {result.findings.length === 0 && (
             <Text>Safe to start. No problems found. Clear task, owner set, no secrets, no risky links.</Text>
@@ -87,8 +108,12 @@ const App = () => {
           {result.hasSecret && (
             <Stack space="space.100">
               <Button onClick={() => setShowMasked(!showMasked)}>
-                {showMasked ? 'Hide the safe preview' : 'Hide secret'}
+                {showMasked ? 'Hide safe preview' : 'Show safe preview'}
               </Button>
+              <Button onClick={redactSecret}>
+                {confirmRedact ? 'Tap again to replace secret with ****' : 'Fix secret in description'}
+              </Button>
+              {redactMessage ? <Text>{redactMessage}</Text> : null}
               {showMasked && (
                 <Stack space="space.050">
                   <Text>

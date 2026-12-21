@@ -8,7 +8,7 @@ api_key = FAKE-TEST-KEY-1234567890
 Assignee: empty. Due date: empty.
 Press Check ticket.
 Expected: Do not start, with easy reasons and fix lines.
-Press Hide secret.
+Press Show safe preview.
 Expected: safe preview shows secret as ****.
 Real fake value must not show in preview or comment.
 
