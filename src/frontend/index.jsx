@@ -1,28 +1,13 @@
 import React, { useState } from 'react';
-import ForgeReconciler, {
-  Button,
-  Heading,
-  Inline,
-  Lozenge,
-  SectionMessage,
-  Spinner,
-  Stack,
-  Strong,
-  Text,
-} from '@forge/react';
+import ForgeReconciler, { Button, Stack, Text } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
 // TicketShield Plus panel. Easy words everywhere.
+// Basic UI Kit parts only: Stack, Text, Button.
 // One flow: Check ticket -> see result -> hide secret -> human approves -> post.
 
-const LOZENGE = {
-  green: 'success',
-  yellow: 'inprogress',
-  red: 'removed',
-};
-
 const App = () => {
-  const [state, setState] = useState('idle'); // idle, loading, done, posting, posted, error
+  const [state, setState] = useState('idle');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [showMasked, setShowMasked] = useState(false);
@@ -57,7 +42,7 @@ const App = () => {
 
   return (
     <Stack space="space.150">
-      <Heading size="medium">TicketShield Plus</Heading>
+      <Text>TicketShield Plus</Text>
       <Text>
         One click checks this ticket before work starts. It looks for secret keys,
         AI trick text, risky links, and missing done rules.
@@ -71,43 +56,30 @@ const App = () => {
       )}
 
       {(state === 'loading' || state === 'posting') && (
-        <Inline space="space.100" alignBlock="center">
-          <Spinner />
-          <Text>{state === 'loading' ? 'Checking this ticket...' : 'Posting your approved comment...'}</Text>
-        </Inline>
+        <Text>{state === 'loading' ? 'Checking this ticket...' : 'Posting your approved comment...'}</Text>
       )}
 
       {state === 'error' && (
         <Stack space="space.100">
-          <SectionMessage appearance="error" title="Something went wrong">
-            <Text>{error}</Text>
-          </SectionMessage>
+          <Text>Something went wrong. {error}</Text>
           <Button appearance="primary" onClick={runCheck}>Check ticket</Button>
         </Stack>
       )}
 
       {(state === 'done' || state === 'posted') && result && (
         <Stack space="space.150">
-          <Inline space="space.100" alignBlock="center">
-            <Lozenge appearance={LOZENGE[result.verdict]}>{result.label}</Lozenge>
-            <Text>
-              {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
-              {result.counts.yellow} thing{result.counts.yellow === 1 ? '' : 's'} to check first.
-            </Text>
-          </Inline>
+          <Text>
+            {result.label}. {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
+            {result.counts.yellow} thing{result.counts.yellow === 1 ? '' : 's'} to check first.
+          </Text>
 
           {result.findings.length === 0 && (
-            <SectionMessage appearance="success" title="Safe to start">
-              <Text>No problems found. Clear task, owner set, no secrets, no risky links.</Text>
-            </SectionMessage>
+            <Text>Safe to start. No problems found. Clear task, owner set, no secrets, no risky links.</Text>
           )}
 
           {result.findings.map((item) => (
             <Stack key={item.code} space="space.050">
-              <Text>
-                <Strong>{item.level === 'red' ? 'Serious: ' : 'Check first: '}</Strong>
-                {item.reason}
-              </Text>
+              <Text>{item.level === 'red' ? 'Serious: ' : 'Check first: '}{item.reason}</Text>
               <Text>Fix: {item.fix}</Text>
             </Stack>
           ))}
@@ -120,9 +92,9 @@ const App = () => {
               {showMasked && (
                 <Stack space="space.050">
                   <Text>
-                    <Strong>Safe preview.</Strong> Secrets are hidden as **** here.
-                    This does not fix the ticket. Please remove the secret from the
-                    ticket, cancel that key, and make a new key.
+                    Safe preview. Secrets are hidden as **** here. This does not fix
+                    the ticket. Please remove the secret from the ticket, cancel that
+                    key, and make a new key.
                   </Text>
                   <Text>{data.maskedDescription || 'No description text on this ticket.'}</Text>
                 </Stack>
@@ -133,19 +105,15 @@ const App = () => {
           {state === 'done' && (
             <Stack space="space.100">
               <Text>Nothing is posted yet. Only post when you are happy with this result.</Text>
-              <Inline space="space.100">
-                <Button appearance="primary" onClick={approveAndPost}>Approve and post</Button>
-                <Button onClick={runCheck}>Check again</Button>
-              </Inline>
+              <Button appearance="primary" onClick={approveAndPost}>Approve and post</Button>
+              <Button onClick={runCheck}>Check again</Button>
               {error ? <Text>{error}</Text> : null}
             </Stack>
           )}
 
           {state === 'posted' && (
             <Stack space="space.100">
-              <SectionMessage appearance="success" title="Posted">
-                <Text>The result is now a comment on this ticket. You approved it before posting.</Text>
-              </SectionMessage>
+              <Text>Posted. The result is now a comment on this ticket. You approved it before posting.</Text>
               <Button onClick={runCheck}>Check again</Button>
             </Stack>
           )}
