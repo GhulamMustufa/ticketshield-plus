@@ -5,10 +5,11 @@ import { checkTicket, redactSecrets, buildVerdictComment, adfToText } from '../e
 const resolver = new Resolver();
 
 // Read the open Jira ticket. Title, description, owner, due date.
-// asUser means: only what the signed-in person can already see.
+// asApp means: app uses permissions granted at install.
+// This works in panel and MCP. asUser can need extra consent.
 async function readIssue(issueKey) {
   const response = await api
-    .asUser()
+    .asApp()
     .requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,assignee,duedate`, {
       headers: { Accept: 'application/json' },
     });
@@ -66,7 +67,7 @@ resolver.define('approveAndPost', async ({ context }) => {
     },
   };
 
-  const response = await api.asUser().requestJira(route`/rest/api/3/issue/${issueKey}/comment`, {
+  const response = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/comment`, {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
