@@ -36,7 +36,7 @@ the Jira REST API with app permissions granted at install, only for
 that open ticket. The check uses simple, fast rules first, no AI call, so
 answers are clear and repeatable. The MCP bonus uses the Forge `rovo:mcp`
 part with one read-only action that runs the same check.
-Safety-check style reuses ideas from OmniBid, a real product by the maker.
+Built new for Codegeist by Ghulam Mustafa, GM Labs.
 The Forge app, check rules, and MCP tool are new work for Codegeist.
 
 ## How it meets the Forge rule

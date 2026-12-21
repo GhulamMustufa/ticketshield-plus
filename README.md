@@ -4,9 +4,12 @@ For software teams, TicketShield Plus checks a Jira ticket before work
 starts, so teams stop leaked secrets and unclear work early.
 
 ## What it does
-One click on **Check ticket** reads the open Jira ticket.
+One click on **Check ticket** reads the open Jira ticket,
+including comments, where secrets are often pasted.
 It looks for:
-- Secret keys or passwords written in the ticket.
+- Secret keys or passwords in description or comments.
+  Shapes include AWS, GitHub, Stripe, Slack, OpenAI, Google/Gemini,
+  JWT, bearer tokens, private keys, and database URLs with passwords.
 - AI trick text. Easy meaning: text that tries to make AI ignore rules.
 - Risky links that may be fake login or scam pages.
 - Asks to share private customer data in an open place.
@@ -18,8 +21,12 @@ One clear answer:
 - **Do not start** (red)
 
 Every problem has an easy reason and one fix line.
-**Show safe preview** shows a safe preview with secrets hidden as ****.
-Nothing is posted until a human presses **Approve and post**.
+Panel also shows a **readiness score /100**.
+**Show safe preview** shows secrets hidden as ****.
+**Fix secret in description** replaces the secret with **** in the
+ticket, only after a human taps twice to confirm. The old key must
+still be cancelled. Nothing is posted until a human presses
+**Approve and post**.
 
 An AI agent can call the same check through MCP.
 MCP = a standard way for AI agents to call a tool.
@@ -41,8 +48,10 @@ npm test
 npm run demo
 ```
 
-Tests cover red, yellow, green, safe-preview, strange input, and long text.
-Demo uses 4 fake tickets. Demo keys are clearly fake, never real.
+Tests cover red, yellow, green, safe preview, Google/database secrets,
+readiness score, strange input, and long text. 19 tests pass.
+Live demo tickets KAN-1 to KAN-7 cover secret, AI trick, vague,
+clear, fixed, comment secret, and redact fix. Keys are fake, never real.
 
 ## How it works, easy words
 1. Person opens a Jira ticket and presses **Check ticket**.
@@ -64,7 +73,8 @@ One screen only. Judge test takes about 2 minutes.
 ## Judge setup steps
 1. Open the install link we give in the submission. Approve install on your Jira site.
 2. Open any Jira ticket.
-3. Find the **TicketShield Plus** panel on the ticket.
+3. Find the **TicketShield Plus** panel. If hidden, open
+   **View app actions → TicketShield Plus**.
 4. Press **Check ticket**. Read the green, yellow, or red answer.
 5. To see red: make a test ticket with the words
    `api_key = FAKE-TEST-KEY-1234567890` in the description. This key is fake.
@@ -73,32 +83,25 @@ One screen only. Judge test takes about 2 minutes.
 7. MCP test: in Rovo Studio, add the **Check a Jira ticket for safety** tool
    from this app, then ask the agent to check a ticket key, for example DEMO-1.
 
-## Still needed before submit
-These steps need Ghulam's own Atlassian login. Never share a password in chat.
-1. Join Codegeist on Devpost and make a free Atlassian developer site.
-2. Install Forge CLI version 13.3.0 or higher: `npm install -g @forge/cli@latest`
-3. Log in: `forge login` (Ghulam does this himself).
-4. Create or register the app so Atlassian gives a real app id.
-   Put that real id in `manifest.yml`, replacing `REPLACE-WITH-YOUR-APP-ID`.
-5. Install app packages: `npm install`
-6. Deploy: `forge deploy`
-7. Install on the developer Jira site: `forge install` and choose Jira.
-8. Test like a judge: red, yellow, green tickets. Check MCP tool in Rovo Studio.
-9. Get the install link for judges from Forge. Add it to the submission text.
-10. Record the public YouTube video, under 3 minutes, real voice, easy English.
-11. Submit on Devpost by Tue 22 Dec, 10:00 PM KL, with Ghulam's clear yes.
-    Last time is Wed 23 Dec 2026, 4:00 AM KL.
+## Status before submit
+Done: Devpost joined, Jira site ready, Forge register, development
+and production deploy, install, live red/yellow/green/AI-trick/
+comment-secret/redact-fix tests, privacy page on agency site.
+Still needed: Sharing judge install link, MCP live test in Rovo
+Studio, public YouTube video under 3 minutes with real voice,
+Devpost submit with Ghulam clear yes.
+Target Tue 22 Dec 10:00 PM KL. Deadline Wed 23 Dec 2026 4:00 AM KL.
 
-Cut rule: if the MCP part is not working after install test,
-remove the `rovo:mcp` and `action` parts from `manifest.yml`,
-deploy again, and ship the clean Jira app only.
-A working app beats a broken bonus.
+Support: https://agency.ghulam-mustafa.com
+Privacy: https://agency.ghulam-mustafa.com/privacy
+
+Cut rule: if MCP live test fails, remove MCP bonus claim and ship
+clean Jira app only. A working app beats a broken bonus.
 
 ## Honest note
 New work for Codegeist: the Jira panel, the check rules in Forge,
-safe-preview preview, human approve posting, and the MCP tool.
-Idea reuse, stated honestly: safety-check style from OmniBid,
-a real product by Ghulam. No fake users, money, or results are claimed.
+safe preview, readiness score, comment scan, redact fix, human approve posting, and the MCP tool.
+Built new for Codegeist by Ghulam Mustafa, GM Labs. No fake users, money, or results are claimed.
 Demo data is fake and labelled fake.
 
 ## Sources checked 21 Dec 2026

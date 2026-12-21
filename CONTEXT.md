@@ -60,7 +60,7 @@ Done:
 - Joined Codegeist on Devpost
 - Jira site ready
 - Forge login and register done on Ghulam Mac
-- Tests 17/17 pass, lint clean
+- Tests 19/19 pass, lint clean
 - Development deploy done, version 2.0.0
 - Installed in Jira with read/write jira-work scopes
 - KAN-1 red test ticket created, unassigned, no due date
@@ -122,5 +122,5 @@ Still to prove:
 - src/frontend/index.jsx — Jira panel screen
 - src/resolvers/index.js — server read, check, post, MCP
 - src/engine/check.js — check rules, no Forge code
-- test/check.test.js — 17 tests
+- test/check.test.js — 19 tests
 - demo/tickets.json — fake demo tickets
