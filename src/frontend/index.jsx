@@ -69,7 +69,7 @@ const App = () => {
       {(state === 'done' || state === 'posted') && result && (
         <Stack space="space.150">
           <Text>
-            {result.label}. {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
+            {result.icon} {result.label}. {result.counts.red} serious problem{result.counts.red === 1 ? '' : 's'},{' '}
             {result.counts.yellow} thing{result.counts.yellow === 1 ? '' : 's'} to check first.
           </Text>
 
@@ -79,7 +79,7 @@ const App = () => {
 
           {result.findings.map((item) => (
             <Stack key={item.code} space="space.050">
-              <Text>{item.level === 'red' ? 'Serious: ' : 'Check first: '}{item.reason}</Text>
+              <Text>{item.level === 'red' ? '🔴 Serious: ' : '🟡 Check first: '}{item.reason}</Text>
               <Text>Fix: {item.fix}</Text>
             </Stack>
           ))}
